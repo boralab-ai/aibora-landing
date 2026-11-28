@@ -382,3 +382,57 @@ footer .footer-contact a {
 }
 
 footer .footer-contact a:hover { border-bottom-color: var(--ink-soft); }
+
+/* Shared controls: clear boundaries, quiet interaction and strong focus. */
+.btn, .text-link, .course-link {
+  min-height: 48px;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.btn {
+  border-width: 1.5px;
+  padding: .85rem 1.35rem;
+  transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.btn-primary { border-color: var(--ink); box-shadow: 0 3px 0 rgba(28, 34, 51, .2); }
+.btn-ghost { border-color: var(--ink-soft); box-shadow: 0 2px 0 rgba(28, 34, 51, .08); }
+.text-link, .course-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .7rem 1rem;
+  border: 1.5px solid var(--ink-soft);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(28, 34, 51, .06);
+  transition: background .15s ease, border-color .15s ease;
+}
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible, summary:focus-visible,
+.btn:focus-visible, .text-link:focus-visible, .course-link:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent-ink); color: var(--accent-ink); }
+  .btn-ghost:hover, .text-link:hover, .course-link:hover {
+    border-color: var(--ink);
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .btn:hover { transform: none; box-shadow: 0 3px 0 rgba(28, 34, 51, .14); }
+}
+.btn:active, .text-link:active, .course-link:active {
+  transform: none;
+  box-shadow: inset 0 2px 3px rgba(28, 34, 51, .15);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .text-link, .course-link { transition: none; }
+}
+
