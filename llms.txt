@@ -45,7 +45,7 @@
 ## 자료
 
 - [출강 안내서 (웹)](https://www.aibora.kr/brochure.html)
-- [출강 안내서 PDF, A4 5쪽](https://www.aibora.kr/aibora-brochure.pdf)
+- [출강 안내서 PDF, A4 6쪽](https://www.aibora.kr/aibora-brochure.pdf)
 - [첫걸음 과정 수업 준비 안내](https://www.aibora.kr/prep.html)
 - [업무 과정 수업 준비 안내](https://www.aibora.kr/prep-mid.html)
 - [보이스피싱 판별 퀴즈](https://voice-phishing-quiz.vercel.app/)
