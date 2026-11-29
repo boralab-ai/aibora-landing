@@ -1627,6 +1627,13 @@ main > section#blog .materials-desc { flex:1 1 100%; max-width:none; margin:0; f
 .hero .hero-zoom { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:700; }
 .zoom-note { display:block; margin-top:.7rem; padding:.75rem .9rem; border-left:3px solid var(--accent); background:var(--surface); border-radius:6px; font-size:.95rem; line-height:1.7; color:var(--ink-soft); }
 .zoom-note strong { display:block; color:var(--ink); margin-bottom:.15rem; }
+
+/* --- 2026-11-29 작품 칸 균형: 주제가를 표지 아래로 --- */
+.work-media { display:flex; flex-direction:column; gap:.9rem; min-width:0; }
+.work-media .song-player { margin-top:0; }
+.song-title { white-space:nowrap; }
+.work-card { align-items:center; }
+@media (max-width:640px) { .work-media { display:contents; } .work-cover { order:1; } .work-body { order:2; } .work-media .song-player { order:3; } }
 </style>
 </head>
 <body>
@@ -1696,17 +1703,19 @@ main > section#blog .materials-desc { flex:1 1 100%; max-width:none; margin:0; f
   <p class="section-label">Works</p>
   <h2>강사가 직접 만든 그림책과 노래</h2>
   <div class="work-card">
+<div class="work-media">
     <a class="work-cover" href="https://bora-picturebook.vercel.app/" target="_blank" rel="noopener"><img src="images/picturebook-cover.jpg" alt="그림책 「막다른 골목의 아이, 날아오르다」 표지 — 골목 담벼락에 앉아 하늘을 올려다보는 아이" width="960" height="720" loading="lazy" decoding="async"></a>
+      <div class="song-player">
+        <p class="song-label"><span class="song-icon" aria-hidden="true">♪</span> 주제가 <span class="song-title">「하늘이 기다리고 있었어」</span></p>
+        <audio controls preload="none" src="audio/haneul-theme.mp3" aria-label="주제가 「하늘이 기다리고 있었어」 재생">이 브라우저에서는 음악을 재생할 수 없습니다.</audio>
+      </div>
+    </div>
     <div class="work-body">
       <span class="made-tag">AI 그림책 · 주제가</span>
       <h3>막다른 골목의 아이, 날아오르다</h3>
       <p>어린 시절의 골목에서 AI 교실까지, 강사 자신의 삶을 생성형 AI와 함께 그림책 한 권과 주제가 한 곡으로 엮었습니다. 수강생도 같은 과정으로 자신의 이야기를 작품으로 완성합니다.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://bora-picturebook.vercel.app/" target="_blank" rel="noopener">그림책 넘겨 보기</a>
-      </div>
-      <div class="song-player">
-        <p class="song-label"><span class="song-icon" aria-hidden="true">♪</span> 주제가 듣기 · 「하늘이 기다리고 있었어」</p>
-        <audio controls preload="none" src="audio/haneul-theme.mp3" aria-label="주제가 「하늘이 기다리고 있었어」 재생">이 브라우저에서는 음악을 재생할 수 없습니다.</audio>
       </div>
     </div>
   </div>
