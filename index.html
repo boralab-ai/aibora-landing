@@ -69,7 +69,7 @@
       "mainEntity": {
         "@id": "https://www.aibora.kr/#person"
       },
-      "dateModified": "2026-11-29T09:00:00+09:00"
+      "dateModified": "2026-12-06T09:00:00+09:00"
     },
     {
       "@type": "Person",
@@ -632,6 +632,55 @@
   .booking-guide li { margin: 0 0 0.8rem; font-size: 0.96rem; line-height: 1.8; }
   .booking-guide li:last-child { margin-bottom: 0; }
   .booking-guide a { text-underline-offset: 0.2em; }
+
+  /* --- contact card (문자·전화) --- */
+  .contact-card {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+    background: var(--surface);
+    padding: 1.5rem 1.6rem;
+    margin: 0 0 2.75rem;
+    max-width: 640px;
+  }
+  .contact-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin: 0 0 0.35rem;
+  }
+  .contact-phone {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.9rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    margin: 0 0 0.6rem;
+    line-height: 1.2;
+  }
+  .contact-note {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ink);
+    margin: 0 0 1rem;
+  }
+  .contact-actions { display: none; gap: 0.6rem; flex-wrap: wrap; margin: 0 0 1rem; }
+  .contact-actions a {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 0 1.2rem; border-radius: 4px;
+    font-weight: 600; font-size: 0.98rem; text-decoration: none;
+  }
+  .contact-actions .btn-sms { background: var(--accent); color: var(--accent-ink); flex: 1 1 auto; }
+  .contact-actions .btn-tel { border: 1px solid var(--line); color: var(--ink); }
+  .contact-mail { font-size: 0.95rem; color: var(--ink-soft); margin: 0; line-height: 1.7; }
+  @media (hover: none) and (pointer: coarse) {
+    .contact-actions { display: flex; }
+  }
+  @media (max-width: 640px) {
+    .contact-card { padding: 1.25rem 1.2rem; }
+    .contact-phone { font-size: 1.6rem; }
+  }
 
   /* --- consult section --- */
 
@@ -1736,7 +1785,8 @@ main > section#blog .materials-desc { flex:1 1 100%; max-width:none; margin:0; f
     </li>
     <li class="credential-card">
       <span class="cred-tag">교육</span>
-      <span class="cred-title">국어 영역 입시학원 강사 10년 <span style="white-space:nowrap">(학원 직접 운영 포함)</span></span>
+      <span class="cred-title">입시학원 국어 강사 <span style="white-space:nowrap">10년 이상</span></span>
+      <span class="cred-desc">학원 직접 운영</span>
     </li>
     <li class="credential-card">
       <span class="cred-tag">학교</span>
@@ -1843,6 +1893,17 @@ main > section#blog .materials-desc { flex:1 1 100%; max-width:none; margin:0; f
   <p class="section-label">Consult</p>
   <h2>AI 강의 상담 · 출강 문의</h2>
   <p class="consult-desc">교육 대상과 희망 내용을 알려 주세요. 1~2일 안에 회신드립니다.</p>
+
+  <div class="contact-card" id="contact">
+    <p class="contact-label">문자 · 전화</p>
+    <p class="contact-phone">010-2998-4652</p>
+    <p class="contact-note">강의 중에는 전화를 받기 어렵습니다. 문자를 남겨 주시면 확인 후 바로 연락드립니다.</p>
+    <div class="contact-actions">
+      <a class="btn-sms" href="sms:01029984652?&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%B6%9C%EA%B0%95%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%EA%B8%B0%EA%B4%80%EB%AA%85%3A%0A%EA%B5%90%EC%9C%A1%20%EB%8C%80%EC%83%81%C2%B7%EC%9D%B8%EC%9B%90%3A%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A">문자 보내기</a>
+      <a class="btn-tel" href="tel:01029984652">전화 걸기</a>
+    </div>
+    <p class="contact-mail">메일 <a href="mailto:ggamimon1004@gmail.com">ggamimon1004@gmail.com</a> · 아래 문의 폼으로 남겨 주셔도 됩니다.</p>
+  </div>
 
   <form class="consult-form" id="consult-form" novalidate>
     <div class="c-field" data-check="org">
@@ -2278,7 +2339,7 @@ main > section#blog .materials-desc { flex:1 1 100%; max-width:none; margin:0; f
 
 <footer>
   <span class="footer-name">이보라</span>
-  <span class="footer-contact">광주 · 전남 전 지역 출강 &nbsp;·&nbsp; <a href="mailto:ggamimon1004@gmail.com">ggamimon1004@gmail.com</a> &nbsp;·&nbsp; <a href="https://blog.naver.com/ggamimong" target="_blank" rel="noopener noreferrer">블로그</a></span>
+  <span class="footer-contact">광주 · 전남 전 지역 출강 &nbsp;·&nbsp; 문자·전화 010-2998-4652 (강의 중에는 문자를 남겨 주세요) &nbsp;·&nbsp; <a href="mailto:ggamimon1004@gmail.com">ggamimon1004@gmail.com</a> &nbsp;·&nbsp; <a href="https://blog.naver.com/ggamimong" target="_blank" rel="noopener noreferrer">블로그</a></span>
   <span>© 2026 이보라(보라쌤) · 광주·전남 AI 강사</span>
 </footer>
 
