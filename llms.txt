@@ -44,6 +44,7 @@
 
 ## 자료
 
+- [광주 AI 강사 출강 안내](https://www.aibora.kr/gwangju.html): 광주광역시 동구·서구·남구·북구·광산구 출강, 광주·전남 강의 기록, 기관별 강의 과정, 자주 묻는 질문
 - [출강 안내서 (웹)](https://www.aibora.kr/brochure.html)
 - [출강 안내서 PDF, A4 6쪽](https://www.aibora.kr/aibora-brochure.pdf)
 - [첫걸음 과정 수업 준비 안내](https://www.aibora.kr/prep.html)
