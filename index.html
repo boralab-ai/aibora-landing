@@ -1673,6 +1673,28 @@ main > section#blog .materials-desc { flex:1 1 100%; max-width:none; margin:0; f
   header.hero, main > section, body:has(> header.hero) .site-nav .wrap, body:has(> header.hero) > footer{ max-width:1180px; }
 }
 @media (min-width:2300px){ body{ zoom:1.2; } }
+
+/* 2026-12-06 정리: 그림책 버튼 · 설명 문장 폭 · 상자 가운데 정렬 · 실습 앱 나란히 */
+#works .book-btn{ display:inline-flex; align-items:center; justify-content:center; gap:.55rem; }
+#works .book-arrow{ transition:transform .15s; }
+#works .book-btn:hover .book-arrow{ transform:translateX(3px); }
+#blog .btn{ order:4; }
+@media (min-width:641px){
+  #works .work-body .cta-row{ justify-content:center; margin-top:1.75rem; }
+  #works .work-body .book-btn{ width:50%; min-width:240px; min-height:3.5rem; font-size:1.05rem; border-radius:8px; box-shadow:0 4px 0 rgba(28,34,51,.18); }
+  .ops-docs{ text-align:center; }
+  .ops-docs .ops-docs-lead{ max-width:none; margin-left:auto; margin-right:auto; }
+  .ops-docs .cta-row{ justify-content:center; }
+  main > section#blog{ flex-direction:column; align-items:center; text-align:center; }
+  main > section#blog .materials-desc{ flex:0 0 auto; }
+}
+@media (min-width:761px){
+  .profile-lead, .courses-lead, .ops-desc, .materials-desc{ max-width:none; }
+  #materials{ display:grid; grid-template-columns:1fr 1fr; column-gap:1rem; align-items:stretch; }
+  #materials > .section-label, #materials > h2, #materials > .materials-desc{ grid-column:1 / -1; }
+  #materials > .material-card{ margin-top:0 !important; text-align:center; display:flex; flex-direction:column; align-items:center; }
+  #materials > .material-card .material-card-desc{ flex:1; }
+}
 </style>
 </head>
 <body>
@@ -1780,7 +1802,7 @@ main > section#blog .materials-desc { flex:1 1 100%; max-width:none; margin:0; f
   <p class="section-label">Programs</p>
   <h2>강의 과정 한눈에</h2>
   <p class="courses-lead">필요한 결과물로 골라 보세요. 모든 과정에서 <strong>개인정보 보호</strong>를 함께 배웁니다.</p>
-  <div class="program-preview"><article class="program-tile"><span class="made-tag">업무 · 대표 과정</span><h3>PC로 완성하는 업무 AI</h3><p class="program-duration">8회 · 16시간 · 권장 12명</p><p>업무 요청서·실행계획표·1쪽 제안서·나만의 AI 업무비서</p><a class="text-link" href="syllabus-mid.html">강의계획서 보기 →</a></article><article class="program-tile"><span class="made-tag">특강</span><h3>2시간 특강 3종</h3><p class="program-duration">1회 · 2시간 · 권장 12명 · 강연형 30~200명</p><p>생활 AI 3가지 · 1분 추억 영상 · 대규모 참여형 강연</p><a class="text-link" href="special.html">강의계획서 보기 →</a></article><article class="program-tile"><span class="made-tag">첫걸음</span><h3>생활 AI 첫걸음</h3><p class="program-duration">4회 · 8시간 · 권장 12명</p><p>말로 묻기·안내문 읽기·계획표·나만의 AI 비서</p><a class="text-link" href="syllabus.html">강의계획서 보기 →</a></article><article class="program-tile"><span class="made-tag">기관 맞춤 예시</span><h3>우리 가게 AI 마케팅</h3><p class="program-duration">1일 · 6시간 · 권장 10명</p><p>이벤트 실행안·홍보 게시물·릴스·쇼츠 숏폼 영상</p><a class="text-link" href="smallbiz.html">강의계획서 보기 →</a></article><article class="program-tile program-tile-wide"><span class="made-tag">창작 · 정규 과정</span><h3>AI로 만드는 나의 인생 그림책과 노래</h3><p class="program-duration">15주 · 30시간 · 1개반 16명 이내 · 단축 과정 협의</p><p>AI와 대화 → 내 이야기 찾기 → 그림 만들기 → 그림책·주제가 완성</p><a class="text-link" href="#works">강사 작품 보기 →</a> <span class="program-note">상세 계획서는 기관 요청 시 드립니다</span></article></div>
+  <div class="program-preview"><article class="program-tile"><span class="made-tag">업무 · 대표 과정</span><h3>PC로 완성하는 업무 AI</h3><p class="program-duration">8회 · 16시간 · 권장 12명</p><p>업무 요청서·실행계획표·1쪽 제안서·나만의 AI 업무비서</p><a class="text-link" href="syllabus-mid.html">강의계획서 보기 →</a></article><article class="program-tile"><span class="made-tag">특강</span><h3>2시간 특강 3종</h3><p class="program-duration">1회 · 2시간 · 권장 12명 · 강연형 30~200명</p><p>생활 AI 3가지 · 1분 추억 영상 · 대규모 참여형 강연</p><a class="text-link" href="special.html">강의계획서 보기 →</a></article><article class="program-tile"><span class="made-tag">첫걸음</span><h3>생활 AI 첫걸음</h3><p class="program-duration">4회 · 8시간 · 권장 12명</p><p>말로 묻기·안내문 읽기·계획표·나만의 AI 비서</p><a class="text-link" href="syllabus.html">강의계획서 보기 →</a></article><article class="program-tile"><span class="made-tag">기관 맞춤 예시</span><h3>우리 가게 AI 마케팅</h3><p class="program-duration">1일 · 6시간 · 권장 10명</p><p>이벤트 실행안·홍보 게시물·릴스·쇼츠 숏폼 영상</p><a class="text-link" href="smallbiz.html">강의계획서 보기 →</a></article><article class="program-tile program-tile-wide"><span class="made-tag">창작 · 정규 과정</span><h3>AI로 만드는 나의 인생 그림책과 노래</h3><p class="program-duration">15주 · 30시간 · 1개반 16명 이내 · 단축 과정 협의</p><p>AI와 대화 → 내 이야기 찾기 → 그림 만들기 → 그림책·주제가 완성</p><a class="text-link" href="programs.html#picturebook">과정 안내 보기 →</a> <span class="program-note">상세 계획서는 기관 요청 시 드립니다</span></article></div>
   <p class="topics-note">기본 과정은 무료 AI 기능으로 실습합니다. 대상·시간·도구는 기관에 맞춰 협의합니다.</p>
   <div class="cta-row" style="margin-top: 1.25rem;">
     <a class="btn btn-primary" href="#consult">출강 문의하기</a>
@@ -1804,8 +1826,7 @@ main > section#blog .materials-desc { flex:1 1 100%; max-width:none; margin:0; f
       <h3>막다른 골목의 아이, 날아오르다</h3>
       <p>강사가 같은 과정으로 직접 만든 작품입니다. 어린 시절의 골목에서 AI 교실까지, 자기 이야기를 생성형 AI와 함께 그림책 한 권과 주제가 한 곡으로 엮었습니다.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://bora-picturebook.vercel.app/" target="_blank" rel="noopener">그림책 넘겨 보기</a>
-        <a class="btn btn-ghost" href="programs.html#picturebook">과정 안내 보기</a>
+        <a class="btn btn-primary book-btn" href="https://bora-picturebook.vercel.app/" target="_blank" rel="noopener"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>그림책 넘겨 보기</span><span class="book-arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
@@ -1814,7 +1835,7 @@ main > section#blog .materials-desc { flex:1 1 100%; max-width:none; margin:0; f
 <section id="operation">
   <p class="section-label">Operation</p>
   <h2>광주·전남 AI 강사 출강 안내</h2>
-  <p class="ops-desc">학생·청년·중장년 등 교육 대상과 AI 사용 경험에 맞춰 구성합니다. 학생 수업은 연령과 도구 이용 조건을 확인해 협의합니다.</p>
+  <p class="ops-desc">학생·청년·중장년 등 교육 대상과 AI 사용 경험에 맞춰 구성합니다.<br>학생 수업은 연령과 도구 이용 조건을 확인해 협의합니다.</p>
 
   <ul class="ops-list">
     <li>
@@ -1835,7 +1856,7 @@ main > section#blog .materials-desc { flex:1 1 100%; max-width:none; margin:0; f
     </li>
     <li>
       <span class="ops-label">수업 후 제공</span>
-      <span class="ops-value"><strong>기관 제출용 성과보고</strong>(결과물 완성 현황 · 실습 수행 평가 · 자기진단 변화 · 익명 결과물 예시)를 드립니다. 결과보고서에 바로 쓰실 수 있습니다(양식: <a href="brochure.html#report">출강 안내서</a>).</span>
+      <span class="ops-value"><strong>기관 제출용 성과보고</strong>(결과물 완성 현황 · 실습 수행 평가 · 자기진단 변화 · 익명 결과물 예시)를 드립니다.<br>결과보고서에 바로 쓰실 수 있습니다(양식: <a href="brochure.html#report">출강 안내서</a>).</span>
     </li>
     <li>
       <span class="ops-label">강사료</span>
@@ -2004,7 +2025,7 @@ main > section#blog .materials-desc { flex:1 1 100%; max-width:none; margin:0; f
 
     <div class="form-alert" id="form-alert" role="alert" tabindex="-1" hidden></div>
 
-    <button type="submit" class="btn btn-primary btn-consult-submit">출강 상담 신청하기</button>
+    <button type="submit" class="btn btn-primary btn-consult-submit">출강 문의 보내기</button>
     <p class="c-submit-note">제출 후 접수 완료 메시지를 확인해 주세요. 이메일로 직접 문의하셔도 됩니다.</p>
   </form>
 
@@ -2058,7 +2079,7 @@ main > section#blog .materials-desc { flex:1 1 100%; max-width:none; margin:0; f
   var courseRadios = form.querySelectorAll('input[name="course"]');
   var formAlert = document.getElementById('form-alert');
   var emailError = document.getElementById('c-email-error');
-  var SUBMIT_LABEL = '출강 상담 신청하기';
+  var SUBMIT_LABEL = '출강 문의 보내기';
   var TIMEOUT_MS = 20000; // 20초 안에 응답이 없으면 다른 방법을 안내합니다.
 
   /* ─────────────────────────────────────────────────────────────
