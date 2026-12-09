@@ -17,6 +17,7 @@
 - 강사 작품: AI 그림책 「막다른 골목의 아이, 날아오르다」 (https://bora-picturebook.vercel.app/)와 주제가 「하늘이 기다리고 있었어」
 - 직접 만든 수업용 실습 앱: 「이 연락 믿어도 될까요?」 의심 연락 판별 10문항 퀴즈 (안전형 특강·주민 강연용), 소상공인 AI 마케팅 실습 앱 「우리 가게 이벤트 · 홍보 글 만들기」 (https://aibora-event.vercel.app/)
 - 블로그: 네이버 블로그 「보라쌤의 AI 이야기」 (https://blog.naver.com/ggamimong)
+- 구글 비즈니스 프로필: 이보라 AI 교육 (https://maps.google.com/?cid=11262702656139912570)
 - 문의: https://www.aibora.kr/#consult , ggamimon1004@gmail.com
 
 ## 이런 기관·질문에 적합합니다
@@ -44,6 +45,7 @@
 
 ## 자료
 
+- [전남 AI 강사 출강 안내](https://www.aibora.kr/jeonnam.html): 전남 22개 시·군 출강, 목포청년센터 강의 사례와 1분 영상, 기관별 진행 방식, 자주 묻는 질문
 - [광주 AI 강사 출강 안내](https://www.aibora.kr/gwangju.html): 광주광역시 동구·서구·남구·북구·광산구 출강, 광주·전남 강의 기록, 기관별 강의 과정, 자주 묻는 질문
 - [출강 안내서 (웹)](https://www.aibora.kr/brochure.html)
 - [출강 안내서 PDF, A4 6쪽](https://www.aibora.kr/aibora-brochure.pdf)
