@@ -68,6 +68,10 @@
     .bk-turn { display: block; margin: 0 0 .5rem; padding: .5rem .7rem; border-radius: 8px; background: var(--surface-2); font-size: .98rem; line-height: 1.5; color: var(--ink); text-align: center; }
   }
   .bk-turn { display: none; }
+  /* 작은 폰(화면 높이가 낮은 폰): 글 자리를 조금 더 넓게 */
+  @media (max-width: 700px) and (max-height: 700px) {
+    .bk .bk-txt:not([hidden]) { max-height: 45%; }
+  }
   /* 폰을 옆으로 돌렸을 때: 원래 그림책 한 장 그대로, 화면 높이에 맞춰 크게 */
   @media (orientation: landscape) and (max-height: 520px) {
     .site-nav { position: static; }
@@ -187,15 +191,23 @@
     var stage = bk.querySelector('.bk-stage'), nav = bk.querySelector('.bk-nav');
     function num(i) { return (i < 10 ? '0' : '') + i; }
     function src(i, part) { return dir + 'p' + num(i) + (part ? '-' + part : '') + '.jpg'; }
+    // 지금 화면 모양에 쓰는 사진만 불러옵니다. (폰 세로: 그림+글 나눠서 / 그 밖: 한 장 그대로)
+    var mqPhone = matchMedia('(max-width: 700px)'), mqLand = matchMedia('(orientation: landscape) and (max-height: 520px)');
+    function split() { return mqPhone.matches && !mqLand.matches; }
+    function setSrc(img, s) { if (img.getAttribute('src') !== s) { img.src = s; } }
+    function need(i) { return split() ? (i === 0 ? [src(0)] : [src(i, 'pic'), src(i, 'txt')]) : [src(i)]; }
     function render() {
-      full.src = src(cur); full.alt = alts[cur];
-      if (cur === 0) { pic.src = src(0); txt.hidden = true; txt.removeAttribute('src'); }
-      else { pic.src = src(cur, 'pic'); txt.src = src(cur, 'txt'); txt.hidden = false; }
-      pic.alt = alts[cur];
+      full.alt = alts[cur]; pic.alt = alts[cur];
+      txt.hidden = cur === 0;
+      if (split()) {
+        if (cur === 0) { setSrc(pic, src(0)); } else { setSrc(pic, src(cur, 'pic')); setSrc(txt, src(cur, 'txt')); }
+      } else {
+        setSrc(full, src(cur));
+      }
       bk.classList.toggle('is-cover', cur === 0);
       count.textContent = (cur ? '본문 ' + cur + '쪽' : '표지') + ' · ' + (cur + 1) + ' / ' + total;
       prev.disabled = cur === 0; next.disabled = cur === total - 1;
-      if (cur + 1 < total) { [src(cur + 1), src(cur + 1, 'pic'), src(cur + 1, 'txt')].forEach(function (s) { new Image().src = s; }); }
+      if (cur + 1 < total) { need(cur + 1).forEach(function (s) { new Image().src = s; }); }
     }
     function go(to, scroll) {
       if (to < 0 || to >= total || to === cur) { return; }
@@ -231,11 +243,11 @@
       bk.style.setProperty('--stage-h', Math.max(land ? 200 : 320, room) + 'px');
       bk.style.scrollMarginTop = (land ? 6 : navH + 6) + 'px';
       // 폰을 옆으로 눕히는 순간 그림책이 화면에 꽉 차게 맞춰 줍니다.
-      if (land && wasLand === false) { setTimeout(function () { bk.scrollIntoView({ block: 'start' }); }, 250); }
+      if (wasLand !== null && land !== wasLand) { setTimeout(function () { bk.scrollIntoView({ block: 'start' }); }, 250); }
       wasLand = land;
     }
     var wasLand = null;
-    window.addEventListener('resize', fit); fit(); render();
+    window.addEventListener('resize', function () { fit(); render(); }); fit(); render();
   });
 </script>
 
