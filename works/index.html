@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI로 만든 그림책과 노래 | 이보라 AI 강사 (보라쌤)</title>
+<meta name="description" content="AI 강사 이보라(보라쌤)가 생성형 AI로 직접 만든 그림책과 주제가입니다. 「AI로 만드는 나의 인생 그림책과 노래」 과정에서 수강생도 그림책 한 권과 노래 한 곡을 완성합니다.">
+<meta name="author" content="이보라 (보라쌤)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.aibora.kr/works">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F3F4EE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이보라 AI 강사 · 보라쌤">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI로 만든 그림책과 노래 | 보라쌤">
+<meta property="og:description" content="그림책을 넘겨 보고, 주제가를 바로 들어 보세요.">
+<meta property="og:url" content="https://www.aibora.kr/works">
+<meta property="og:image" content="https://www.aibora.kr/images/picturebook-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<!--
+  이 페이지는 QR 코드가 가리키는 고정 주소(aibora.kr/works)입니다.
+  주소와 파일 위치(works/index.html)는 절대 바꾸지 마세요.
+  새 작품이 생기면 <div class="work-list"> 맨 위에 새 work-card를 넣고,
+  예전 작품은 그 아래로 내립니다.
+-->
+<style>
+  .page-header { padding: clamp(2.25rem, 6vw, 3.5rem) 1.5rem 1.5rem; max-width: 720px; margin: 0 auto; }
+  .page-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.4rem); line-height: 1.25; margin: 0 0 .75rem; text-wrap: balance; }
+  .page-desc { color: var(--ink-soft); margin: 0; font-size: 1.05rem; line-height: 1.75; }
+  main { max-width: 720px; margin: 0 auto; padding: 0 1rem 3rem; }
+  .work-list { display: flex; flex-direction: column; gap: 1.75rem; }
+  .work-card { padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .new-tag { display: inline-block; font-size: .85rem; font-weight: 600; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: .2rem .7rem; margin-bottom: .75rem; }
+  .work-card h2 { margin: 0 0 1rem; font-size: 1.4rem; line-height: 1.45; }
+  .book-hint { margin: .6rem 0 0; font-size: 1rem; line-height: 1.6; color: var(--ink); text-align: center; }
+  .book-wrap { position: relative; margin-top: 1rem; }
+  .book-frame { display: block; width: 100%; height: calc(min(100vw - 4.6rem, 640px) * .75 + 240px); border: 1px solid var(--line); border-radius: 8px; background: #f5f0e7; }
+  .song-toggle { display: block; width: 100%; min-height: 3.6rem; margin-top: 0; padding: .5rem 1rem; border: 0; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 1.2rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 rgba(28,34,51,.18); }
+  .song-toggle.is-playing { background: var(--ink); color: var(--surface); }
+  .song-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .song-note { margin: .6rem 0 0; font-size: .95rem; line-height: 1.55; color: var(--ink-soft); text-align: center; }
+  .song-player { margin-top: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+  .song-label { margin: 0 0 .6rem; font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+  .song-icon { display: inline-flex; align-items: center; justify-content: center; width: 1.7rem; height: 1.7rem; margin-right: .35rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: .95rem; }
+  .work-note { margin: 1rem 0 0; font-size: 1rem; line-height: 1.75; color: var(--ink-soft); }
+  .course-box { margin-top: 2rem; padding: 1.25rem; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; }
+  .course-box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+  .course-box p { margin: 0 0 .75rem; line-height: 1.75; }
+  .course-box p:last-child { margin-bottom: 0; }
+  /* PC: 그림책 아래 빈칸 줄이기 */
+  @media (min-width: 651px) { .book-frame { height: calc(min(100vw - 4.6rem, 640px) * .75 + 175px); } }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="/">이보라</a>
+    <div class="links">
+      <a href="/#about">강사 소개</a>
+      <a href="/programs.html">강의 과정</a>
+      <a href="https://blog.naver.com/ggamimong" target="_blank" rel="noopener noreferrer">블로그</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-header">
+  <p class="eyebrow">Works</p>
+  <h1 class="page-title">AI로 만든 그림책과 노래</h1>
+  <p class="page-desc">보라쌤이 생성형 AI와 함께 직접 만든 작품입니다. 그림책을 넘겨 보고, 주제가도 바로 들어 보세요.</p>
+</header>
+
+<main id="main">
+
+<div class="work-list" role="list" aria-label="작품 목록">
+
+  <!-- ▼ 가장 최근 작품 (새 작품은 이 위에 넣기) -->
+  <article class="work-card" role="listitem">
+    <span class="new-tag">최신 작품</span>
+    <h2>막다른 골목의 아이, 날아오르다</h2>
+    <div class="song-player">
+      <p class="song-label"><span class="song-icon" aria-hidden="true">♪</span> 주제가 「하늘이 기다리고 있었어」</p>
+      <audio id="song-1" preload="none" src="/audio/haneul-theme.mp3"></audio>
+      <button type="button" class="song-toggle" data-song="song-1" aria-live="polite">▶ 노래 들으며 그림책 보기</button>
+      <p class="song-note">🔊 소리가 나요. 조용한 곳에서는 이 단추를 누르지 말고 그림책만 넘겨 보세요.</p>
+    </div>
+    <div class="book-wrap">
+      <iframe class="book-frame" src="https://bora-picturebook.vercel.app/" title="그림책 「막다른 골목의 아이, 날아오르다」 넘겨 보기"></iframe>
+    </div>
+    <p class="book-hint">그림책 아래 보라색 <strong>다음 ›</strong> 단추를 누르면 한 장씩 넘어갑니다.</p>
+    <p class="work-note">어린 시절의 골목에서 AI 교실까지, 자기 이야기를 생성형 AI와 함께 그림책 한 권과 노래 한 곡으로 엮었습니다.</p>
+  </article>
+  <!-- ▲ 가장 최근 작품 -->
+
+</div>
+
+<aside class="course-box">
+  <h2>AI로 만드는 나의 인생 그림책과 노래</h2>
+  <p>AI가 처음이어도 괜찮습니다. AI와 대화하며 내 삶의 이야기를 찾고, 위 작품처럼 <strong>그림책 한 권과 노래 한 곡</strong>을 직접 완성하는 과정입니다.</p>
+  <p>수업 일정과 신청 방법은 강좌를 여는 기관의 안내를 따라 주세요.</p>
+</aside>
+
+</main>
+
+<script>
+  // 노래 단추: 노래 상태에 맞춰 글자가 바뀝니다. (그림책은 아무것도 가리지 않고 그대로 보입니다.)
+  document.querySelectorAll('.song-toggle').forEach(function (btn) {
+    var song = document.getElementById(btn.dataset.song);
+    if (!song) { return; }
+    function show() {
+      var playing = !song.paused && !song.ended;
+      btn.textContent = playing ? '■ 노래 멈추기' : (song.ended ? '▶ 노래 다시 듣기' : '▶ 노래 들으며 그림책 보기');
+      btn.classList.toggle('is-playing', playing);
+    }
+    btn.addEventListener('click', function () {
+      if (song.paused || song.ended) { song.play().catch(function () {}); } else { song.pause(); }
+    });
+    ['play', 'pause', 'ended'].forEach(function (ev) { song.addEventListener(ev, show); });
+    show();
+  });
+</script>
+
+<footer>
+  <span class="footer-name">이보라</span>
+  <span class="footer-contact">광주 · 전남 전 지역 출강 &nbsp;·&nbsp; <a href="https://blog.naver.com/ggamimong" target="_blank" rel="noopener noreferrer">블로그</a></span>
+  <span class="footer-contact">© 2026 이보라(보라쌤) · <a href="/">aibora.kr</a></span>
+</footer>
+
+</body>
+</html>
