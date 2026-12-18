@@ -58,11 +58,25 @@
     .site-nav { position: static; }
     .work-card { padding: 1rem .75rem; }
     main { padding-left: .6rem; padding-right: .6rem; }
-    .bk-stage { height: var(--stage-h, 70vh); display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: .35rem; }
+    .bk-stage { height: var(--stage-h, 70vh); display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: 0 0 .3rem; }
     .bk .bk-full { display: none !important; }
-    .bk .bk-pic { display: block !important; flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; }
-    .bk .bk-txt:not([hidden]) { display: block !important; flex: 0 1 auto; min-height: 0; max-height: 58%; max-width: 100%; width: auto; height: auto; object-fit: contain; }
-    .bk.is-cover .bk-pic { flex: 1 1 auto; }
+    /* 그림: 화면 폭 가득 (위아래 끝만 조금 잘림) */
+    .bk .bk-pic { display: block !important; flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; object-position: 50% var(--pic-y, 40%); }
+    /* 글: 남은 자리에 크게 */
+    .bk .bk-txt:not([hidden]) { display: block !important; flex: 0 1 auto; min-height: 0; max-height: 36%; max-width: calc(100% - .6rem); width: auto; height: auto; object-fit: contain; }
+    .bk.is-cover .bk-pic { object-fit: contain; }
+    .bk-turn { display: block; margin: 0 0 .5rem; padding: .5rem .7rem; border-radius: 8px; background: var(--surface-2); font-size: .98rem; line-height: 1.5; color: var(--ink); text-align: center; }
+  }
+  .bk-turn { display: none; }
+  /* 폰을 옆으로 돌렸을 때: 원래 그림책 한 장 그대로, 화면 높이에 맞춰 크게 */
+  @media (orientation: landscape) and (max-height: 520px) {
+    .site-nav { position: static; }
+    .bk-stage { height: auto; display: block; padding: 0; text-align: center; background: #f5f0e7; }
+    .bk .bk-full { display: inline-block !important; width: auto; max-width: 100%; height: var(--stage-h, 80vh); object-fit: contain; }
+    .bk .bk-pic, .bk .bk-txt { display: none !important; }
+    .bk-turn, .bk-count { display: none !important; }
+    .bk-nav { margin-top: .35rem; }
+    .bk-nav button { min-height: 2.8rem; }
   }
   .song-toggle { display: block; width: 100%; min-height: 3.6rem; margin-top: 0; padding: .5rem 1rem; border: 0; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 1.2rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 rgba(28,34,51,.18); }
   .song-toggle.is-playing { background: var(--ink); color: var(--surface); }
@@ -115,6 +129,7 @@
          폰에서는 한 화면에 '위 그림 + 아래 글'로, 넓은 화면에서는 한 장 그대로 보입니다. -->
     <div class="bk" data-dir="/works/alley/" data-song="song-1"
          data-alts='["표지. 막다른 골목의 아이, 날아오르다. 이보라 지음.","1쪽. 골목에서 언니 오빠를 따라다니는 어린 보라.","2쪽. 국어 선생님을 바라보는 중학생 보라.","3쪽. 입시학원 교실에서 품은 물음.","4쪽. 일자리를 찾는 이와 마주 앉은 보라.","5쪽. 백구와 흑구를 안은 보라.","6쪽. 백구를 기억하며 시작한 반려동물 채널.","7쪽. 중장년에게 AI를 가르치는 보라.","8쪽. 교실에 번지는 수강생들의 웃음.","9쪽. 노을 앞에서 어린 자신에게 건네는 말.","10쪽. 이 책을 펼친 당신의 이야기에도 아직 다음 장이 남아 있어요."]'>
+      <p class="bk-turn">📱 폰을 <strong>옆으로 눕히면</strong> 그림책 한 장 그대로 크게 볼 수 있어요.</p>
       <p class="bk-count" aria-live="polite">표지 · 1 / 11</p>
       <div class="bk-stage">
         <img class="bk-full" src="/works/alley/p00.jpg" alt="표지. 막다른 골목의 아이, 날아오르다. 이보라 지음." width="1448" height="1086">
@@ -195,8 +210,10 @@
     function fit() {
       var siteNav = document.querySelector('.site-nav');
       var navH = (siteNav && getComputedStyle(siteNav).position === 'sticky') ? siteNav.offsetHeight : 0;
-      var room = window.innerHeight - navH - count.offsetHeight - nav.offsetHeight - 26;
-      bk.style.setProperty('--stage-h', Math.max(320, room) + 'px');
+      var turn = bk.querySelector('.bk-turn');
+      var room = window.innerHeight - navH - count.offsetHeight - (turn ? turn.offsetHeight : 0) - nav.offsetHeight - 26;
+      var land = window.innerWidth > window.innerHeight && window.innerHeight <= 520;
+      bk.style.setProperty('--stage-h', Math.max(land ? 200 : 320, room) + 'px');
       bk.style.scrollMarginTop = (navH + 6) + 'px';
     }
     window.addEventListener('resize', fit); fit(); render();
