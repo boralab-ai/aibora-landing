@@ -15,7 +15,7 @@
 - 수상: 2026년 AI디지털튜터 공모전 우수상 — 과학기술정보통신부 · 한국지능정보사회진흥원(NIA) (2026년 11월)
 - 출강 기록: 목포시청 목포청년센터 누리 「생성형 AI로 완성하는 일잘러 업무스킬」 (2026년 11월, 3시간), (사)한국농아인협회 광주광역시협회 중장년 농인 생성형 AI 교육 (2026년 11월)
 - 강사 작품: AI 그림책 「막다른 골목의 아이, 날아오르다」 (https://bora-picturebook.vercel.app/)와 주제가 「하늘이 기다리고 있었어」
-- 직접 만든 수업용 실습 앱: 「이 연락 믿어도 될까요?」 의심 연락 판별 10문항 퀴즈 (안전형 특강·주민 강연용), 소상공인 AI 마케팅 실습 앱 「우리 가게 이벤트 · 홍보 글 만들기」 (https://aibora-event.vercel.app/)
+- 직접 만든 수업용 실습 앱: 「이 연락 믿어도 될까요?」 보이스피싱·스미싱·딥보이스·딥페이크 의심 연락 판별 10문항 퀴즈 (안전형 특강·주민 강연용), 소상공인 AI 마케팅 실습 앱 「우리 가게 이벤트 · 홍보 글 만들기」 (https://aibora-event.vercel.app/)
 - 블로그: 네이버 블로그 「보라쌤의 AI 이야기」 (https://blog.naver.com/ggamimong)
 - 구글 비즈니스 프로필: 이보라 AI 교육 (https://maps.google.com/?cid=11262702656139912570)
 - 문의: https://www.aibora.kr/#consult , ggamimon1004@gmail.com
@@ -51,5 +51,5 @@
 - [출강 안내서 PDF, A4 6쪽](https://www.aibora.kr/aibora-brochure.pdf)
 - [첫걸음 과정 수업 준비 안내](https://www.aibora.kr/prep.html)
 - [업무 과정 수업 준비 안내](https://www.aibora.kr/prep-mid.html)
-- [보이스피싱 판별 퀴즈](https://voice-phishing-quiz.vercel.app/)
+- [보이스피싱 판별 퀴즈](https://aibora.kr/quiz)
 - [소상공인 AI 마케팅 실습 앱](https://aibora-event.vercel.app/)

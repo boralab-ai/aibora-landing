@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/quiz", "destination": "https://voice-phishing-quiz.vercel.app", "permanent": false }
+  ]
+}
