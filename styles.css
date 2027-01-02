@@ -164,6 +164,34 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   }
 }
 
+/* 수강생용 교안 버튼. 넓은 화면은 메뉴 끝, 휴대폰은 이름 오른쪽에 둡니다. */
+.site-nav .links { margin-left: auto; }
+
+.site-nav .lesson-link {
+  order: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: 1.5rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .site-nav .links { order: 2; margin-left: 0; }
+  .site-nav .lesson-link { margin-left: auto; }
+}
+
+@media print {
+  .site-nav .lesson-link { display: none; }
+}
+
 /* 손가락으로 누르기 좋은 최소 터치 영역 */
 .site-nav .links a,
 .btn {
