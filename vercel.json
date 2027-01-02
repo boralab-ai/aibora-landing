@@ -4,6 +4,6 @@
   ],
   "rewrites": [
     { "source": "/lesson", "destination": "https://aibora-lesson.vercel.app/lesson" },
-    { "source": "/lesson/:path*", "destination": "https://aibora-lesson.vercel.app/lesson/:path*" }
+    { "source": "/lesson/(.*)", "destination": "https://aibora-lesson.vercel.app/lesson/$1" }
   ]
 }
