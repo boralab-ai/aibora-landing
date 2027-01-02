@@ -188,6 +188,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .site-nav .lesson-link { margin-left: auto; }
 }
 
+/* 태블릿 세로 너비: 버튼과 메뉴가 한 줄에 들어가도록 간격을 줄입니다. */
+@media (min-width: 641px) and (max-width: 800px) {
+  .site-nav .links { gap: 0.8rem !important; font-size: 0.9rem !important; white-space: nowrap; }
+  .site-nav .lesson-link { margin-left: 1rem; }
+}
+
 @media print {
   .site-nav .lesson-link { display: none; }
 }
