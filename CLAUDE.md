@@ -17,7 +17,7 @@
 - 보고는 핵심만 3줄 이내로 한다.
 
 ## 작업 메모 (클로드용)
-- 교안 파일 위치: `lesson/01/index.html` ~ `lesson/10/index.html` (주소 aibora.kr/lesson/01 형태로 열림).
+- 교안은 이 저장소(공개)에 절대 넣지 않는다. 비공개 저장소 aibora-lesson에서 관리하고, 여기 vercel.json은 /lesson 주소를 그쪽으로 넘겨 주기만 한다. 교안은 비밀번호를 아는 사람만 볼 수 있다.
 - 준비 중 단계: `<meta name="robots" content="noindex, nofollow">` 유지, sitemap.xml·llms.txt·index.html 메뉴에 넣지 않는다.
 - "공개" 지시를 받으면: noindex 제거 → sitemap.xml 추가 → 필요하면 메뉴 연결.
 - 게시 = main 브랜치에 push (Vercel이 aibora.kr로 배포).
